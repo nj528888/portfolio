@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JANA · Brand identity case study · Najla</title>
+<meta name="description" content="Jana: a brand identity for a neighbourhood bakery of croissants and fatayer, built on one gesture both crafts share: the fold.">
+<style>
+@font-face{font-family:Jost;src:url(assets/fonts/jost.woff2) format('woff2');font-weight:300 600;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(assets/fonts/instrument.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(assets/fonts/instrument-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+:root{
+  --cream:#FAF3E5;--paper:#F3EAD8;--ink:#26201B;--zaatar:#4E6B5C;--gold:#E9AE45;--crust:#C87A33;
+  --butter:#F5D389;--rose:#C0776B;--sage:#8CA697;--molasses:#7A4A2B;
+  --mute:rgba(38,32,27,.64);--line:rgba(38,32,27,.13);
+  --sans:Jost,'Avenir Next','Segoe UI',system-ui,sans-serif;
+  --serif:'Instrument Serif','Iowan Old Style',Georgia,serif;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+  --ar:'SF Arabic','Geeza Pro',Tahoma,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:350;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,88vw);margin:0 auto}
+.narrow{max-width:660px}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--crust);margin:0}
+.green .kick{color:var(--butter)}
+h1,h2,h3{font-weight:400;margin:0}
+h2{font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.025em;margin-top:18px}
+h1 em,h2 em,h3 em,.big em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h2 em{color:var(--crust)}
+.green h2 em{color:var(--butter)}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.65;color:var(--mute);margin:26px 0 0}
+.green .lede{color:rgba(250,243,229,.75)}
+p{font-size:17.5px;line-height:1.75}
+section{padding:clamp(100px,14vh,170px) 0}
+.green{background:var(--zaatar);color:var(--cream)}
+.paper{background:var(--paper)}
+.ar{font-family:var(--ar)}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;color:#fff;mix-blend-mode:difference;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.nav a{text-decoration:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100vh,980px);background:var(--cream)}
+.hero .l{display:flex;flex-direction:column;justify-content:center;padding:140px clamp(28px,6vw,96px) 70px}
+.hero .emb{width:88px;height:88px}
+.hero h1{font-size:clamp(64px,8.4vw,140px);line-height:.9;letter-spacing:-.04em;margin-top:34px}
+.hero h1 em{color:var(--crust)}
+.hero .arline{font-family:var(--ar);font-size:22px;color:var(--zaatar);margin:18px 0 0;font-weight:600}
+.hero .lede{max-width:470px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.meta div{padding:16px 16px 14px 0;border-bottom:1px solid var(--line)}
+.meta div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.meta dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.meta dd{margin:6px 0 0;font-size:15px;line-height:1.5}
+.hero .r{position:relative;overflow:hidden}
+.hero .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* challenge */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,120px);align-items:start}
+.pos{width:100%;border-collapse:collapse;margin-top:80px;font-size:16px}
+.pos th,.pos td{padding:18px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.pos thead th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pos td:first-child{color:var(--mute);width:22%}
+.pos .k{background:rgba(78,107,92,.1);font-weight:500;color:var(--zaatar)}
+.pos thead th.k{color:var(--zaatar)}
+
+/* idea */
+.big{font-size:clamp(34px,4.4vw,64px);line-height:1.1;letter-spacing:-.02em;max-width:20ch;margin:22px 0 0}
+.big em{color:var(--butter)}
+.fold{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;margin-top:80px}
+.fold div{text-align:center}
+.fold .ic{width:150px;height:150px;margin:0 auto;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+.fold .ic img{width:110px}
+.fold h3{margin-top:22px;font-size:22px;font-weight:450}
+.fold p{margin:6px 0 0;font-size:15.5px;color:rgba(250,243,229,.7);line-height:1.6}
+.fold .eq{font-family:var(--serif);font-size:64px;color:var(--butter)}
+.name{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;margin-top:90px;padding-top:50px;border-top:1px solid rgba(250,243,229,.18)}
+.name .w{font-family:var(--ar);font-size:110px;line-height:1;font-weight:700;color:var(--butter)}
+.name p{margin:0;font-size:18px;color:rgba(250,243,229,.8)}
+.name p b{color:var(--cream);font-weight:500}
+
+/* logo */
+.logo-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:70px}
+.tile{border-radius:22px;display:grid;place-items:center;padding:40px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.tile.tall{min-height:520px}
+.tile.cream{background:var(--cream)}
+.tile.zaatar{background:var(--zaatar);box-shadow:none}
+.tile img{max-height:420px;width:auto}
+.lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+.lg .tile{min-height:250px;position:relative}
+.lg .tile img{max-height:170px;max-width:85%}
+.lbl{position:absolute;left:18px;bottom:14px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.zaatar .lbl{color:rgba(250,243,229,.6)}
+.note{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.note div{padding:24px 24px 0 0}
+.note div+div{padding-left:24px;border-left:1px solid var(--line)}
+.note b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--crust)}
+.note p{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--mute)}
+
+/* colour */
+.bar{display:flex;height:120px;border-radius:20px;overflow:hidden;margin-top:70px;box-shadow:0 0 0 1px var(--line)}
+.bar span{display:block}
+.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin-top:20px}
+.sw div{font-size:13.5px;line-height:1.4}
+.sw i{display:block;height:64px;border-radius:14px;margin-bottom:10px;box-shadow:inset 0 0 0 1px rgba(38,32,27,.08)}
+.sw b{font-weight:500;display:block}
+.sw span{font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+.rule{margin-top:50px;padding:26px 30px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;gap:22px;align-items:center}
+.rule .q{font-family:var(--serif);font-size:30px;line-height:1.2}
+.rule .q em{color:var(--crust)}
+
+/* type, illustration */
+.wide{margin-top:70px;border-radius:22px;overflow:hidden}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:46px;border-top:1px solid rgba(250,243,229,.18)}
+.rules div{padding:22px 22px 0 0}
+.rules div+div{padding-left:22px;border-left:1px solid rgba(250,243,229,.14)}
+.rules b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--butter)}
+.rules p{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:rgba(250,243,229,.72)}
+.pattern{height:240px;margin-top:24px;border-radius:22px;background:var(--cream) url(assets/logo/jana-pattern.svg) 0 0/320px 320px}
+.icons{margin-top:70px;border-radius:22px;background:var(--cream);padding:34px}
+
+/* voice */
+.voice{width:100%;border-collapse:collapse;margin-top:70px}
+.voice th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:0 16px 16px;color:var(--mute)}
+.voice td{padding:22px 16px;border-top:1px solid var(--line);vertical-align:top;width:50%}
+.voice td.y{font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.25}
+.voice td.n{color:rgba(38,32,27,.45);text-decoration:line-through;text-decoration-color:rgba(192,119,107,.6);font-size:16px;line-height:1.6}
+
+/* gallery */
+.gal{display:grid;gap:20px;margin-top:70px}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.g3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.full{border-radius:22px;overflow:hidden}
+.full img{width:100%}
+.cap{margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.chap{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:clamp(90px,12vh,140px)}
+.chap h3{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.01em}
+.chap p{margin:0;max-width:440px;color:var(--mute);font-size:16px;line-height:1.65}
+
+/* reflection & end */
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin-top:70px}
+.learn .n{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--butter)}
+.learn h3{font-family:var(--serif);font-size:32px;line-height:1.15;margin:14px 0 12px}
+.learn p{margin:0;font-size:16px;color:rgba(250,243,229,.72);line-height:1.7}
+.end{text-align:center;padding:clamp(120px,18vh,200px) 0;background:var(--cream) url(assets/logo/jana-pattern.svg) 0 0/360px 360px;position:relative}
+.end:before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,var(--cream) 55%,rgba(250,243,229,.6))}
+.end .wrap{position:relative}
+.end img{width:300px;margin:0 auto}
+.end .arline{font-family:var(--ar);font-size:24px;color:var(--zaatar);font-weight:600;margin:28px 0 0}
+.end small{display:block;margin-top:50px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero .r{height:70vh}
+  .split,.logo-hero,.learn,.g2,.g3,.fold{grid-template-columns:minmax(0,1fr)}
+  .lg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .note,.rules{grid-template-columns:minmax(0,1fr)}
+  .note div,.note div+div,.rules div,.rules div+div{padding:20px 0 0;border-left:0}
+  .sw{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile.tall{min-height:360px}
+  .name{grid-template-columns:minmax(0,1fr)}
+  .chap{flex-direction:column;align-items:start}
+  .voice td.n{font-size:14px}
+  .lg .tile{min-height:170px;padding:24px}
+  .rule{flex-direction:column;align-items:start}
+  .pos{font-size:14px}.pos th,.pos td{padding:14px 8px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><a href="../../">← Najla · Portfolio</a><span>Brand identity</span></nav>
+
+<header class="hero" id="top">
+ <div class="l">
+  <p class="kick">Case study · Brand identity · Concept · 2026</p>
+  <h1 style="margin-top:28px">Folded <em>fresh.</em></h1>
+  <p class="arline">جنى الفرن، كل صباح</p>
+  <p class="lede">Jana is a neighbourhood bakery for croissants and fatayer. I built its identity around the one gesture both crafts share: folding dough around something good.</p>
+  <dl class="meta">
+   <div><dt>My role</dt><dd>Brand identity design</dd></div>
+   <div><dt>Project</dt><dd>Concept project: a neighbourhood bakery in Saudi Arabia</dd></div>
+   <div><dt>Scope</dt><dd>Name story, logo system, colour, type, illustration</dd></div>
+   <div><dt>Delivered</dt><dd>Logo suite, pattern, icons, Arabic guidelines</dd></div>
+  </dl>
+ </div>
+ <div class="r"><img src="assets/street.jpg" alt="Jana shopfront with a sage awning and the emblem above the door"></div>
+</header>
+
+<section>
+ <div class="wrap">
+  <div class="split">
+   <div class="rv"><p class="kick">01 · The challenge</p><h2>French pastry and fatayer, <em>under one roof.</em></h2></div>
+   <div class="rv"><p class="lede" style="margin-top:0">Croissants and fatayer come from different kitchens. Put them side by side without a reason and the bakery reads like a random menu. Jana needed one idea that makes the pairing feel obvious, and a place between the polished global café and the no-frills local bakery.</p></div>
+  </div>
+  <table class="pos rv">
+   <thead><tr><th></th><th class="k">Jana</th><th>Global café</th><th>Local bakery</th></tr></thead>
+   <tbody>
+    <tr><td>The hero</td><td class="k">The pastry</td><td>The coffee</td><td>The price</td></tr>
+    <tr><td>Rhythm</td><td class="k">Every morning</td><td>All day</td><td>Daily</td></tr>
+    <tr><td>Tone</td><td class="k">Warm, handmade</td><td>Modern, neutral</td><td>Direct</td></tr>
+    <tr><td>Visual mark</td><td class="k">A visible hand</td><td>A polished system</td><td>A sign that works</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="green">
+ <div class="wrap">
+  <div class="rv"><p class="kick">02 · The idea</p>
+   <p class="big">A croissant folds dough over butter. A fatayer folds dough over filling. <em>Two crafts, one gesture.</em></p></div>
+  <div class="fold rv">
+   <div><div class="ic"><img src="assets/logo/jana-emblem.svg" alt=""></div><h3>Croissant</h3><p>Dough folded over butter, again and again, into layers.</p></div>
+   <span class="eq">+</span>
+   <div><div class="ic" style="background:var(--butter)"><svg viewBox="0 0 100 100" width="96" aria-hidden="true"><path d="M50 14 L86 80 Q50 90 14 80 Z" fill="#E9AE45" stroke="#26201B" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 14 L50 62 M50 62 L22 78 M50 62 L78 78" stroke="#26201B" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div><h3>Fatayer</h3><p>Dough folded over filling, pinched at three seams.</p></div>
+  </div>
+  <div class="name rv">
+   <span class="w">جَنَى</span>
+   <p><b>Jana</b> is the Arabic word for fruit picked at the moment it's ripe, not before and not after. That's a bakery exactly: something good with one right moment, close at hand. <b>The promise: what's baked today is sold today.</b></p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="narrow rv"><p class="kick">03 · The mark</p><h2>The pastry is <em>the logo.</em></h2>
+   <p class="lede">A hand-inked croissant with three curls of steam, inside a zaatar-green ring. No mascot: a character is lovely on a poster but falls apart at 16 pixels. A croissant reads on a cup lid and an app icon alike.</p></div>
+  <div class="logo-hero">
+   <div class="tile tall cream rv"><img src="assets/logo/jana-logo-primary-on-cream.svg" alt="Jana primary logo"></div>
+   <div class="tile tall zaatar rv"><img src="assets/logo/jana-logo-reversed.svg" alt="Jana reversed logo"></div>
+  </div>
+  <div class="lg">
+   <div class="tile rv"><img src="assets/logo/jana-logo-horizontal.svg" alt=""><span class="lbl">Horizontal</span></div>
+   <div class="tile rv"><img src="assets/logo/jana-emblem.svg" alt=""><span class="lbl">Emblem</span></div>
+   <div class="tile cream rv"><img src="assets/logo/jana-logo-arabic.svg" alt=""><span class="lbl">Arabic lockup</span></div>
+   <div class="tile rv"><img src="assets/logo/jana-seal.svg" alt=""><span class="lbl">Seal</span></div>
+  </div>
+  <div class="note rv">
+   <div><b>Drawn, never typed</b><p>“Jana” is a fixed monoline drawing with rounded ends, outlined into paths. It's never re-set in a font.</p></div>
+   <div><b>Clear space</b><p>One unit X, the height of the J, kept free on every side of the mark.</p></div>
+   <div><b>Smallest size</b><p>Emblem 12 mm in print and 48 px on screen. Below that, a single-ink emblem only.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="paper">
+ <div class="wrap">
+  <div class="narrow rv"><p class="kick">04 · Colour</p><h2>Oven-toned, <em>cream-led.</em></h2>
+   <p class="lede">Dough cream covers more than half of everything. Zaatar green is the savoury side, the fatayer, and it makes the gold of the bake glow instead of competing with it.</p></div>
+  <div class="bar rv" aria-label="Colour proportions">
+   <span style="flex:55;background:var(--cream)"></span><span style="flex:15;background:var(--ink)"></span><span style="flex:12;background:var(--zaatar)"></span><span style="flex:8;background:var(--gold)"></span><span style="flex:4;background:var(--crust)"></span><span style="flex:3;background:var(--butter)"></span><span style="flex:2;background:var(--rose)"></span><span style="flex:1;background:var(--sage)"></span>
+  </div>
+  <div class="sw rv">
+   <div><i style="background:var(--cream)"></i><b>Dough Cream</b><span>#FAF3E5 · 55%</span></div>
+   <div><i style="background:var(--ink)"></i><b>Oven Ink</b><span>#26201B · 15%</span></div>
+   <div><i style="background:var(--zaatar)"></i><b>Zaatar</b><span>#4E6B5C · 12%</span></div>
+   <div><i style="background:var(--gold)"></i><b>Golden Bake</b><span>#E9AE45 · 8%</span></div>
+   <div><i style="background:var(--crust)"></i><b>Crust</b><span>#C87A33 · 4%</span></div>
+   <div><i style="background:var(--butter)"></i><b>Butter</b><span>#F5D389 · 3%</span></div>
+   <div><i style="background:var(--rose)"></i><b>Rose Clay</b><span>#C0776B · 2%</span></div>
+   <div><i style="background:var(--sage)"></i><b>Sage</b><span>#8CA697 · 1%</span></div>
+  </div>
+  <div class="rule rv"><p class="q" style="margin:0">Gold, butter and crust are <em>food colours</em>, never text colours.</p><p style="margin:0;color:var(--mute);font-size:15px">Every text pairing was measured: ink on cream 14.6 : 1, zaatar on cream 5.3 : 1.</p></div>
+ </div>
+</section>
+
+<section class="green">
+ <div class="wrap">
+  <div class="narrow rv"><p class="kick">05 · Type &amp; illustration</p><h2>Rounded, warm, <em>bilingual.</em></h2>
+   <p class="lede">Quicksand and Nunito Sans for Latin, Baloo Bhaijaan 2 and Cairo for Arabic: all open-source, so the bakery never pays for licences.</p></div>
+  <div class="wide rv"><img src="assets/type.jpg" alt="Type specimens: Quicksand, Baloo Bhaijaan 2, Nunito Sans, Cairo"></div>
+  <div class="rules rv">
+   <div><b>Arabic leads</b><p>In bilingual layouts Arabic sits on top, 15% larger. English supports underneath.</p></div>
+   <div><b>No Arabic tracking</b><p>Letter-spacing breaks Arabic joins, so it's used for short Latin labels only.</p></div>
+   <div><b>One hand</b><p>One ink line of near-even weight, round caps and a slight, deliberate wobble.</p></div>
+   <div><b>Flat, front-on</b><p>Flat fills, depth from one darker tone, no perspective, six colours at most.</p></div>
+  </div>
+  <div class="icons rv"><img src="assets/icons.jpg" alt="Illustration set: croissant, fatayer, coffee, wheat, steam"></div>
+  <div class="pattern rv" role="img" aria-label="Jana line-art pattern"></div>
+  <p class="cap rv" style="color:rgba(250,243,229,.6)">The pattern: box linings, paper bags, tissue. Never behind text.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="narrow rv"><p class="kick">06 · Voice</p><h2>Write like you're <em>handing it over.</em></h2>
+   <p class="lede">Short sentences about smell, warmth, texture and time. Never “quality”, “excellence” or “a unique experience”.</p></div>
+  <table class="voice rv">
+   <thead><tr><th>Jana says</th><th>Not this</th></tr></thead>
+   <tbody>
+    <tr><td class="y">Out at 6:40. Still warm.</td><td class="n">We offer the finest baked goods to the highest standards.</td></tr>
+    <tr><td class="y">Spinach &amp; lemon fatayer. Generous filling today.</td><td class="n">An exceptional experience to satisfy every taste.</td></tr>
+    <tr><td class="y">The cheese is gone. Zaatar's left.</td><td class="n">We apologise for any inconvenience that may have occurred.</td></tr>
+    <tr><td class="y">27 layers. Four hours of rest.</td><td class="n">Handmade with great craftsmanship and long experience.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="paper">
+ <div class="wrap">
+  <div class="narrow rv"><p class="kick">07 · In the world</p><h2>One morning, <em>everywhere.</em></h2></div>
+  <div class="full rv" style="margin-top:70px"><img src="assets/corner.jpg" alt="Jana bakery corner with striped awning"></div>
+  <p class="cap rv">The corner on an ordinary morning</p>
+
+  <div class="chap rv"><h3>Arabic leads <em>on the street.</em></h3><p>Two kiosk formats: the horizontal lockup on a crest, and the Arabic “جنى” on the counter front.</p></div>
+  <div class="gal g2 rv"><img src="assets/kiosk-1.jpg" alt=""><img src="assets/kiosk-2.jpg" alt=""></div>
+
+  <div class="chap rv"><h3>Restraint, <em>then one seal.</em></h3><p>A plain white box closed with a single zaatar seal. The stripes and pattern live on the bag and tissue. Money goes into what's eaten, not what's thrown away.</p></div>
+  <div class="gal g3 rv"><img src="assets/bag.jpg" alt=""><div style="display:grid;gap:20px"><img src="assets/box.jpg" alt=""><img src="assets/sign.jpg" alt=""></div></div>
+
+  <div class="chap rv"><h3>Coffee is the companion, <em>never the headline.</em></h3><p>Striped cups with one round emblem sticker on the lid.</p></div>
+  <div class="gal g2 rv"><img src="assets/cups-1.jpg" alt=""><img src="assets/cups-2.jpg" alt=""></div>
+
+  <div class="chap rv"><h3>Named by <em>their filling.</em></h3><p>Display labels say what's inside, in Arabic first: “فطيرة زعتر”, not “our special pie”.</p></div>
+  <div class="full rv" style="margin-top:50px"><img src="assets/labels.jpg" alt="Display-case labels"></div>
+  <div class="full rv" style="margin-top:20px"><img src="assets/menu.jpg" alt="Menu board"></div>
+
+  <div class="chap rv"><h3>Linen, <em>emblem on the chest.</em></h3><p>An undyed linen apron and a zaatar one, the emblem small and embroidered.</p></div>
+  <div class="gal g2 rv"><img src="assets/apron-1.jpg" alt=""><img src="assets/apron-2.jpg" alt=""></div>
+
+  <div class="chap rv"><h3>A card counted <em>in folds.</em></h3><p>Business card, a loyalty card where the eleventh fold is on us, and a rubber stamp for the human touch.</p></div>
+  <div class="full rv" style="margin-top:50px;background:var(--cream)"><img src="assets/stationery.jpg" alt="Business card, loyalty card and rubber stamp"></div>
+
+  <div class="chap rv"><h3>A morning <em>rhythm.</em></h3><p>Instagram repeats three beats: a close product shot, a text card on cream, a moment from inside the bakery.</p></div>
+  <div class="rv" style="margin-top:50px;max-width:640px"><img src="assets/grid.jpg" alt="Instagram grid" style="border-radius:20px"></div>
+ </div>
+</section>
+
+<section class="green">
+ <div class="wrap">
+  <div class="narrow rv"><p class="kick">08 · Reflection</p><h2>What this brand <em>taught me.</em></h2></div>
+  <div class="learn">
+   <div class="rv"><span class="n">01</span><h3>One idea decides everything.</h3><p>Once “the fold” was the idea, choices stopped being taste: the seal, the loyalty card, even the copy all fold.</p></div>
+   <div class="rv"><span class="n">02</span><h3>Design for 16 pixels.</h3><p>A mark has to survive a cup lid and a favicon. That test is what turned a mascot into a croissant.</p></div>
+   <div class="rv"><span class="n">03</span><h3>Write the rules down.</h3><p>The illustration style is the easiest thing to lose as a brand grows, so it got five rules and an Arabic guideline.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="end">
+ <div class="wrap rv">
+  <img src="assets/logo/jana-logo-horizontal.svg" alt="Jana">
+  <p class="arline">جنى الفرن، كل صباح</p>
+  <small>Jana · brand identity case study · designed by Najla</small>
+ </div>
+</section>
+
+<script>
+try{
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+}catch(e){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+</script>
+</body>
+</html>

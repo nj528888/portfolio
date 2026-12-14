@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KALIM · UX/UI case study · Najla</title>
+<meta name="description" content="Kalim: an Arabic-first web app that teaches English through Netflix, graded stories and world-famous books, and makes the words stay.">
+<style>
+@font-face{font-family:Jost;src:url(assets/fonts/jost.woff2) format('woff2');font-weight:300 600;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(assets/fonts/instrument.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(assets/fonts/instrument-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+:root{
+  --night:#070B1F;--night2:#0E1430;--cream:#FBF9F4;--sand:#F2EDE3;--ink:#0B1123;
+  --amber:#F7A600;--amber-d:#D97706;--violet:#6D48F0;
+  --mute:rgba(11,17,35,.62);--line:rgba(11,17,35,.12);
+  --sans:Jost,'Avenir Next','Segoe UI',system-ui,sans-serif;
+  --serif:'Instrument Serif','Iowan Old Style',Georgia,serif;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+  --ar:'SF Arabic','Geeza Pro',Tajawal,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:350;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,88vw);margin:0 auto}
+.narrow{max-width:640px}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-d);margin:0}
+.night .kick{color:var(--amber)}
+h1,h2,h3{font-weight:400;margin:0}
+h2{font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.025em;margin-top:18px}
+h2 em,h1 em,.big em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.65;color:var(--mute);margin:26px 0 0}
+.night .lede{color:rgba(251,249,244,.7)}
+p{font-size:17.5px;line-height:1.75}
+section{padding:clamp(100px,14vh,170px) 0}
+.night{background:var(--night);color:var(--cream)}
+.sand{background:var(--sand)}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;color:var(--cream);mix-blend-mode:difference;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.nav a{text-decoration:none}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 75% 70%,rgba(247,166,0,.16),transparent 60%),radial-gradient(900px 500px at 10% 0%,rgba(109,72,240,.18),transparent 60%),var(--night);color:var(--cream);padding:150px 0 0;overflow:hidden}
+.hero .brand{display:flex;align-items:center;gap:14px;margin-top:28px}
+.hero .brand img{width:44px;height:44px;border-radius:12px}
+.hero .brand span{font-weight:600;letter-spacing:.18em;font-size:15px}
+.hero h1{font-size:clamp(52px,7.6vw,124px);line-height:.95;letter-spacing:-.035em;margin-top:36px;max-width:11ch}
+.hero h1 em{color:var(--amber)}
+.hero .lede{max-width:440px;color:rgba(251,249,244,.72);margin:0 0 14px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:60px;align-items:end}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid rgba(251,249,244,.16)}
+.meta div{padding:20px 20px 0 0}
+.meta div+div{padding-left:20px;border-left:1px solid rgba(251,249,244,.1)}
+.meta dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(251,249,244,.5)}
+.meta dd{margin:8px 0 0;font-size:15.5px;line-height:1.5}
+.meta a{color:var(--amber);text-decoration:none}
+.hero .shot{margin:80px auto 0;width:min(1100px,92vw);transform:perspective(1800px) rotateX(8deg);transform-origin:50% 100%;box-shadow:0 -30px 120px rgba(247,166,0,.18)}
+
+/* browser frame */
+.frame{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -30px rgba(7,11,31,.45),0 0 0 1px rgba(11,17,35,.06)}
+.frame .bar{height:30px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ECE8DF}
+.night .frame .bar,.hero .frame .bar{background:#1A2040}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:rgba(11,17,35,.18)}
+.night .frame .bar i,.hero .frame .bar i{background:rgba(251,249,244,.2)}
+.frame .bar b{margin:0 auto;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.06em;color:rgba(11,17,35,.45);transform:translateX(-20px)}
+.night .frame .bar b,.hero .frame .bar b{color:rgba(251,249,244,.45)}
+.frame img,.frame video{width:100%}
+
+/* problem */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,120px);align-items:start}
+.quote{margin:0;padding:0 0 0 28px;border-left:2px solid var(--amber)}
+.quote p{font-family:var(--serif);font-size:clamp(26px,2.6vw,36px);line-height:1.25;margin:0}
+.quote small{display:block;margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);margin-top:90px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pains div{background:var(--cream);padding:34px 28px 34px 0}
+.pains div+div{padding-left:28px}
+.pains .n{font-family:var(--serif);font-size:56px;line-height:1;color:var(--amber-d)}
+.pains h3{font-size:22px;margin:18px 0 8px;font-weight:450}
+.pains p{margin:0;font-size:16px;color:var(--mute);line-height:1.65}
+
+/* landscape */
+.cmp{width:100%;border-collapse:collapse;margin-top:70px;font-size:16px}
+.cmp th,.cmp td{padding:20px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cmp thead th.k{color:var(--ink)}
+.cmp td:first-child{color:var(--mute);width:34%}
+.cmp td.k{background:rgba(247,166,0,.09);font-weight:500}
+.cmp thead th.k{background:rgba(247,166,0,.09)}
+.yes{color:var(--amber-d)}
+.no{color:rgba(11,17,35,.35)}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.verdict div{padding:28px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.verdict div.k{background:var(--night);color:var(--cream);box-shadow:none}
+.verdict b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.verdict .k b{color:var(--amber)}
+.verdict p{margin:12px 0 0;font-family:var(--serif);font-size:27px;line-height:1.2}
+
+/* idea */
+.big{font-size:clamp(34px,4.4vw,64px);line-height:1.1;letter-spacing:-.02em;max-width:18ch;margin:22px 0 0}
+.big em{color:var(--amber)}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:90px;position:relative}
+.loop:before{content:"";position:absolute;left:12%;right:12%;top:31px;height:1px;background:linear-gradient(90deg,rgba(247,166,0,.1),rgba(247,166,0,.7),rgba(247,166,0,.1))}
+.loop div{position:relative;text-align:center;padding:0 14px}
+.loop .dot{width:62px;height:62px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--night2);box-shadow:inset 0 0 0 1px rgba(247,166,0,.5);font-family:var(--serif);font-size:26px;color:var(--amber)}
+.loop h3{margin:22px 0 8px;font-size:21px;font-weight:450}
+.loop p{margin:0;font-size:15.5px;line-height:1.6;color:rgba(251,249,244,.62)}
+.loop .back{margin-top:44px;grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(251,249,244,.5)}
+
+/* decisions */
+.dec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(36px,5vw,90px);align-items:center;margin-top:clamp(110px,14vh,170px)}
+.dec:first-of-type{margin-top:90px}
+.dec.flip{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.dec.flip .txt{order:2}
+.dec .num{font-family:var(--serif);font-size:84px;line-height:.8;color:var(--amber-d)}
+.dec h3{font-size:clamp(28px,2.6vw,38px);line-height:1.12;letter-spacing:-.015em;margin:22px 0 0}
+.dec h3 em{font-family:var(--serif);font-style:italic}
+.dec p{color:var(--mute);margin:18px 0 0}
+.dec .why{display:inline-block;margin-top:22px;padding:8px 14px;border-radius:999px;background:rgba(247,166,0,.12);color:var(--amber-d);font-size:13.5px;font-weight:500}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card{border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(7,11,31,.35),0 0 0 1px rgba(11,17,35,.06);background:#fff}
+.cap{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* system */
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:70px}
+.sw div{border-radius:18px;height:190px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+.sw b{font-weight:500;font-size:16px}
+.sw span{font-family:var(--mono);font-size:11px;opacity:.7;margin-top:4px}
+.types{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.types>div{border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);padding:30px}
+.types .g{font-size:96px;line-height:1;margin:6px 0 14px}
+.types .ar .g{font-family:var(--ar);font-weight:700;text-align:right}
+.types small{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.types p{margin:0;font-size:15px;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.rules div{padding:24px 22px 0 0}
+.rules div+div{padding-left:22px;border-left:1px solid var(--line)}
+.rules b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-d)}
+.rules p{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--mute)}
+.resp{margin-top:90px}
+
+/* lessons */
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin-top:70px}
+.learn .n{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--amber)}
+.learn h3{font-family:var(--serif);font-size:32px;line-height:1.15;margin:14px 0 12px}
+.learn p{margin:0;font-size:16px;color:rgba(251,249,244,.66);line-height:1.7}
+.next{margin-top:80px;padding-top:30px;border-top:1px solid rgba(251,249,244,.14);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.next b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(251,249,244,.5);margin-right:10px}
+.next span{padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(251,249,244,.22);font-size:14.5px}
+
+/* end */
+.end{text-align:center;padding:clamp(120px,18vh,200px) 0}
+.end img{width:64px;height:64px;border-radius:16px;margin:0 auto}
+.end h2{font-size:clamp(56px,8vw,120px);margin-top:30px}
+.end h2 em{color:var(--amber)}
+.end .pill{display:inline-block;margin-top:40px;padding:16px 28px;border-radius:999px;background:var(--amber);color:var(--night);text-decoration:none;font-weight:500;letter-spacing:.02em}
+.end small{display:block;margin-top:60px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(251,249,244,.4)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .meta,.rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta div:nth-child(3),.rules div:nth-child(3){padding-left:0;border-left:0}
+  .hgrid,.split,.dec,.dec.flip,.types,.learn,.verdict{grid-template-columns:minmax(0,1fr)}
+  .dec.flip .txt{order:0}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .pains div,.pains div+div{padding:28px 0}
+  .loop{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:50px}
+  .loop:before{display:none}
+  .sw{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sw div{height:140px}
+  .cmp{font-size:14px}.cmp th,.cmp td{padding:14px 8px}
+  .hero .shot{transform:none}
+}
+@media (max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}.cmp td:first-child{width:auto}.types .g{font-size:72px}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><a href="../../">← Najla · Portfolio</a><a href="https://kalim.tech/" target="_blank" rel="noopener">kalim.tech ↗</a></nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <p class="kick">Case study · UX/UI design · 2026</p>
+  <div class="brand"><img src="assets/logo.png" alt=""><span>KALIM</span></div>
+  <div class="hgrid">
+   <h1>Learn English from what you <em>already love.</em></h1>
+   <p class="lede">Kalim is an Arabic-first web app that teaches English through Netflix shows, graded stories and simplified world-famous books, then makes sure the words stay.</p>
+  </div>
+  <dl class="meta">
+   <div><dt>My role</dt><dd>UX/UI design: flows, interface, design system</dd></div>
+   <div><dt>Product</dt><dd>Web app (PWA) and a Firefox extension for Netflix</dd></div>
+   <div><dt>Users</dt><dd>Arabic speakers, Saudi Arabia first</dd></div>
+   <div><dt>Status</dt><dd>Live at <a href="https://kalim.tech/" target="_blank" rel="noopener">kalim.tech</a></dd></div>
+  </dl>
+ </div>
+ <div class="shot frame rv"><div class="bar"><i></i><i></i><i></i><b>kalim.tech</b></div><img src="assets/landing.jpg" alt="Kalim landing page: Master English through the content you love"></div>
+</header>
+
+<section>
+ <div class="wrap">
+  <div class="split">
+   <div class="rv">
+    <p class="kick">01 · The problem</p>
+    <h2>Learn it. Forget it. <em>Start again.</em></h2>
+   </div>
+   <div class="rv">
+    <p class="lede" style="margin-top:0">Arabic speakers aren't short of English. It's in every show they watch. What breaks is the method: lessons feel like school, and the words learnt on Monday are gone by Friday.</p>
+    <figure class="quote" style="margin-top:44px"><p>“I'd get bored and give up. Every time I learnt something, I forgot all of it.”</p><small>A learner's review of an English course · translated from Arabic</small></figure>
+   </div>
+  </div>
+  <div class="pains">
+   <div class="rv"><span class="n">i</span><h3>Dry</h3><p>Textbook drills that have nothing to do with the shows and books people actually enjoy.</p></div>
+   <div class="rv"><span class="n">ii</span><h3>Forgettable</h3><p>No system brings a word back before it fades, so effort leaks away.</p></div>
+   <div class="rv"><span class="n">iii</span><h3>Pathless</h3><p>Tools that help while you watch, but never tell you what to learn next.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sand">
+ <div class="wrap">
+  <div class="narrow rv">
+   <p class="kick">02 · The landscape</p>
+   <h2>A tool, or a course. <em>Nothing in between.</em></h2>
+   <p class="lede">I compared the two closest options Saudi learners already pay for: Mrky, a subtitle tool for streaming, and Raed, a levelled course delivered on WhatsApp.</p>
+  </div>
+  <table class="cmp rv">
+   <thead><tr><th></th><th>Mrky</th><th>Raed</th><th class="k">Kalim</th></tr></thead>
+   <tbody>
+    <tr><td>Learn from Netflix</td><td class="yes">●</td><td class="no">—</td><td class="k yes">●</td></tr>
+    <tr><td>Review that adapts to your memory</td><td class="yes">●</td><td>Quizzes</td><td class="k yes">●</td></tr>
+    <tr><td>Content at your level (stories)</td><td class="no">—</td><td>Lessons</td><td class="k yes">●</td></tr>
+    <tr><td>Simplified world-famous books</td><td class="no">—</td><td class="no">—</td><td class="k yes">● Only Kalim</td></tr>
+    <tr><td>Works on mobile</td><td class="no">—</td><td class="yes">●</td><td class="k yes">● Web app</td></tr>
+   </tbody>
+  </table>
+  <div class="verdict">
+   <div class="rv"><b>Mrky</b><p>Helps you while you watch.</p></div>
+   <div class="rv"><b>Raed</b><p>Teaches you like a class.</p></div>
+   <div class="k rv"><b>Kalim</b><p>Learns from what you love, walks at your level, and won't let you forget.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="night">
+ <div class="wrap">
+  <div class="rv">
+   <p class="kick">03 · The idea</p>
+   <p class="big">Every step builds on the last: <em>words show up in stories, and stories get you ready for real shows.</em></p>
+  </div>
+  <div class="loop rv">
+   <div><span class="dot">1</span><h3>Words</h3><p>The most useful words first, in real sentences.</p></div>
+   <div><span class="dot">2</span><h3>Stories &amp; books</h3><p>Written at your level, with the words you just met.</p></div>
+   <div><span class="dot">3</span><h3>Netflix</h3><p>Dual subtitles. Words you know light up.</p></div>
+   <div><span class="dot">4</span><h3>Review</h3><p>Forgotten words return today, tomorrow or in two days.</p></div>
+   <p class="back">↺ Every saved word loops back into review</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="narrow rv">
+   <p class="kick">04 · Design decisions</p>
+   <h2>Six choices <em>that shaped it.</em></h2>
+  </div>
+
+  <div class="dec">
+   <div class="txt rv"><span class="num">01</span><h3>Dark chrome, calm content, <em>one accent.</em></h3><p>Navy frames the screen and the content sits on cream. Amber is kept for one thing: your progress and your next step. Studying needs focus, not decoration.</p><span class="why">Amber always means “you” or “next”</span></div>
+   <div class="rv"><div class="frame"><div class="bar"><i></i><i></i><i></i><b>kalim.tech/app</b></div><img src="assets/dashboard.jpg" alt="Kalim dashboard: end of path, 100% mastery ring"></div></div>
+  </div>
+
+  <div class="dec flip">
+   <div class="rv"><div class="frame"><div class="bar"><i></i><i></i><i></i><b>kalim.tech/app/lessons</b></div><img src="assets/lessons.jpg" alt="Day-by-day lesson path with checks"></div></div>
+   <div class="txt rv"><span class="num">02</span><h3>A path, <em>not a pile.</em></h3><p>Lessons are laid out day by day, each with a check when it's done. You always know where you are and what comes next, with no menu of a hundred options.</p><span class="why">Removes “what should I study today?”</span></div>
+  </div>
+
+  <div class="dec">
+   <div class="txt rv"><span class="num">03</span><h3>Read along, <em>word by word.</em></h3><p>A natural voice reads the book, and each word lights up in amber as it's spoken. Tap any word for its meaning in context, not a literal translation. Reading and listening grow together.</p><span class="why">Two skills in one session</span></div>
+   <div class="rv"><div class="frame"><div class="bar"><i></i><i></i><i></i><b>kalim.tech/app/library</b></div><video src="assets/reader.mp4" poster="assets/reader.jpg" autoplay muted loop playsinline></video></div><p class="cap">Live recording · Atomic Habits, simplified</p></div>
+  </div>
+
+  <div class="dec flip">
+   <div class="rv"><div class="frame"><div class="bar"><i></i><i></i><i></i><b>kalim.tech/app/review</b></div><video src="assets/review.mp4" poster="assets/review-a.jpg" autoplay muted loop playsinline></video></div><p class="cap">Live recording · a review session</p></div>
+   <div class="txt rv"><span class="num">04</span><h3>One card. <em>One honest answer.</em></h3><p>The sentence comes first, the meaning stays hidden. Tap to reveal the Arabic, then answer with one of two buttons: “Forgot it” or “I know it”. A forgotten word comes back today, tomorrow or in two days until it sticks.</p><span class="why">Two buttons, not a 1–5 scale</span></div>
+  </div>
+
+  <div class="dec">
+   <div class="txt rv"><span class="num">05</span><h3>Progress you can read <em>at a glance.</em></h3><p>Every saved word sits in one ring, split between mastered and still learning. Below it, two honest numbers and one button to start reviewing. Numbers, not badges.</p><span class="why">521 words, one look</span></div>
+   <div class="rv"><div class="frame"><div class="bar"><i></i><i></i><i></i><b>kalim.tech/app/vocabulary</b></div><img src="assets/vocab.jpg" alt="Vocabulary analysis with a 521-word ring"></div></div>
+  </div>
+
+  <div class="dec flip">
+   <div class="rv"><div class="frame"><div class="bar"><i></i><i></i><i></i><b>kalim.tech/app/library</b></div><img src="assets/library.jpg" alt="Library with a featured book"></div></div>
+   <div class="txt rv"><span class="num">06</span><h3>Arabic around, <em>English inside.</em></h3><p>The interface is right-to-left Arabic, so finding your way never costs effort. The content is left-to-right English, so the effort goes where it should: into the language.</p><span class="why">Never two directions in one line</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sand">
+ <div class="wrap">
+  <div class="narrow rv">
+   <p class="kick">05 · The system</p>
+   <h2>Quiet luxury, <em>on purpose.</em></h2>
+   <p class="lede">Kalim's tagline is “Knowledge is the ultimate luxury”, so the system borrows from premium editorial design: deep navy, warm paper, and a single metal-like accent.</p>
+  </div>
+  <div class="sw rv">
+   <div style="background:var(--night);color:var(--cream)"><b>Night</b><span>#070B1F</span></div>
+   <div style="background:var(--cream);color:var(--ink);box-shadow:0 0 0 1px var(--line)"><b>Paper</b><span>#FBF9F4</span></div>
+   <div style="background:var(--amber);color:var(--night)"><b>Amber</b><span>#F7A600</span></div>
+   <div style="background:var(--amber-d);color:#fff"><b>Amber deep</b><span>#D97706</span></div>
+   <div style="background:var(--violet);color:#fff"><b>Violet</b><span>#6D48F0</span></div>
+  </div>
+  <div class="types rv">
+   <div class="ar"><small>Arabic · interface</small><div class="g">كلم</div><p>Tajawal and IBM Plex Sans Arabic: clear at small sizes, bold for headings.</p></div>
+   <div><small>Latin · content</small><div class="g" style="font-family:var(--sans);font-weight:500">Aa</div><p>Jost: geometric and calm, easy for a learner's eyes to follow.</p></div>
+  </div>
+  <div class="rules rv">
+   <div><b>Dark theme</b><p>Navy for navigation and hero panels; cream cards carry the content.</p></div>
+   <div><b>Soft corners</b><p>24 px cards, full pills for actions, the same rounding everywhere.</p></div>
+   <div><b>Contrast</b><p>Near-black on white and white on navy; amber is never the only signal.</p></div>
+   <div><b>Arabic first</b><p>Right-to-left native, with 44 px touch targets on mobile.</p></div>
+  </div>
+  <div class="resp rv"><img src="assets/responsive.jpg" alt="Kalim on desktop, tablet and mobile" style="width:100%;border-radius:18px"><p class="cap">Desktop · tablet · mobile, right-to-left at every size</p></div>
+ </div>
+</section>
+
+<section class="night">
+ <div class="wrap">
+  <div class="narrow rv">
+   <p class="kick">06 · Reflection</p>
+   <h2>What I'd tell <em>my next project.</em></h2>
+  </div>
+  <div class="learn">
+   <div class="rv"><span class="n">01</span><h3>Design the forgetting.</h3><p>Learning screens are easy. The hard part is the moment a word slips away, and that's where the review card earns its place.</p></div>
+   <div class="rv"><span class="n">02</span><h3>Respect both directions.</h3><p>Arabic UI and English content each get their own space. Mixing them in one line costs the learner attention they need for the language.</p></div>
+   <div class="rv"><span class="n">03</span><h3>One accent is enough.</h3><p>When amber only means “you” or “next”, users stop reading labels and start following colour.</p></div>
+  </div>
+  <div class="next rv"><b>Next</b><span>Chrome &amp; Safari extension</span><span>A level test on day one</span><span>Mobile-first review</span></div>
+ </div>
+</section>
+
+<section class="night end" style="border-top:1px solid rgba(251,249,244,.08)">
+ <div class="wrap rv">
+  <img src="assets/logo.png" alt="Kalim">
+  <h2>Thank <em>you.</em></h2>
+  <a class="pill" href="https://kalim.tech/" target="_blank" rel="noopener">Visit kalim.tech ↗</a>
+  <small>Kalim · UX/UI case study · designed by Najla</small>
+ </div>
+</section>
+
+<script>
+try{
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+}catch(e){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+</script>
+</body>
+</html>
